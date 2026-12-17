@@ -4,6 +4,15 @@ A question-answering pipeline over a PDF (a Power BI e-book) using Retrieval-Aug
 
 See [Use_Case_Document.pdf](Use_Case_Document.pdf) for actors and use cases.
 
+## Contents
+
+| File | Purpose |
+|---|---|
+| `RAG_Metrics_Evaluation.ipynb` | RAG pipeline and evaluation |
+| `RAG_Metrics_PPL_Score.ipynb` | Perplexity demo |
+| `Use_Case_Document.pdf` | Actors and use cases |
+| `requirements.txt` | Python packages |
+
 ## Pipeline
 
 1. Load the PDF with `PyPDFLoader` and split it into 1000-character chunks (200 overlap).
@@ -23,6 +32,17 @@ See [Use_Case_Document.pdf](Use_Case_Document.pdf) for actors and use cases.
 
 BLEU ranged from near 0 to 0.175 (unsmoothed).
 
+## Perplexity (PPL)
+
+`RAG_Metrics_PPL_Score.ipynb` is a standalone demo that scores fluency with GPT-2. Lower is better.
+
+| Sentence | PPL |
+|---|---|
+| The capital of France is Paris | 72.92 |
+| France capital is Paris the | 1611.15 |
+
+PPL measures how natural the wording is, not whether it is correct. The demo uses two example sentences, not the RAG pipeline's answers, and needs no API key.
+
 ## Known limitations
 
 These affect the scores, so treat them as preliminary:
@@ -36,8 +56,8 @@ These affect the scores, so treat them as preliminary:
 ## Setup
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/M-Sudheer18/rag-metrics-evaluation.git
+cd rag-metrics-evaluation
 pip install -r requirements.txt
 export XAI_API_KEY="your-key"    # Windows PowerShell: $env:XAI_API_KEY="your-key"
 jupyter notebook RAG_Metrics_Evaluation.ipynb
