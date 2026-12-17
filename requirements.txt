@@ -1,0 +1,15 @@
+pypdf
+openai
+langchain<1
+langchain-community<1
+langchain-xai<1
+sentence-transformers
+faiss-cpu
+ragas==0.2.15
+pandas
+nltk
+rouge
+transformers
+torch
+bert-score
+notebook
